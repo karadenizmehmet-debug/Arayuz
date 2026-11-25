@@ -368,7 +368,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
 
 <script>
 (function () {
-  var VERSION = "2.29"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
+  var VERSION = "2.30"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
   document.getElementById("ver").textContent = "v" + VERSION;
   document.getElementById("fver").textContent = "Sürüm " + VERSION;
@@ -394,6 +394,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
     defter: '<rect x="6" y="3" width="13" height="18" rx="2"/><path d="M4 7h3M4 12h3M4 17h3"/><path d="M11 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.4"/><path d="M13 16h.01"/>',
     rafta: '<path d="M3 8 12 3l9 5v1H3z"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',
+    indir: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
     yerimi: '<path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/>',
     kilit: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>',
     not: '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h5"/>',
@@ -407,6 +408,8 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
 
   // alt: ikinci adres (ör. okul ağında github.io açılmazsa Firebase). Uzun basınca/sağ tıklayınca seçenek menüsü açılır.
   // status: aktif | bakimda | erisilemiyor | pasif. since: eklenme tarihi (14 gün "Yeni" etiketi çıkar, açılınca kalkar).
+  var ANDROID = /Android/i.test(navigator.userAgent);
+  var APK_INDIR = "https://github.com/karadenizmehmet-debug/youtube-indir/releases/latest/download/indir.apk";
   var items = [
     { id: "pano", name: "Dijital Pano", cat: "Okul", hue: 235, icon: "pano", open: U + "digitalpano/", alt: "https://digitalpano-84947.web.app/", altName: "Okul ağı adresi (Firebase)", repo: "digitalpano", tip: "Okul panosu", status: "aktif" },
     { id: "panel", name: "Pano Paneli", cat: "Okul", hue: 262, icon: "panel", open: U + "digitalpano/#/panel", alt: "https://digitalpano-84947.web.app/#/panel", altName: "Okul ağı adresi (Firebase)", repo: "digitalpano", tip: "Pano yönetim paneli (giriş ister)", status: "aktif" },
@@ -427,6 +430,8 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
     { id: "sorudefteri", name: "Soru Defteri", cat: "Ders", hue: 340, icon: "defter", open: U + "sorudefteri/", repo: "sorudefteri", tip: "Yanlış ve boş soruları fotoğrafla, temizle, A4'e yazdır", status: "aktif", since: "2026-11-12" },
     { id: "ks", name: "Şifre Kasası", cat: "Kişisel", hue: 275, icon: "kilit", open: U + "Ks/", repo: "Ks", tip: "Şifreli yerel şifre yöneticisi", status: "aktif", since: "2026-11-13" },
     { id: "rafta", name: "Rafta", cat: "Kişisel", hue: 22, icon: "rafta", open: "https://rafta-813ee.web.app/", repo: "rafta", tip: "Dropshipping satış ve kâr takibi (giriş ister)", status: "aktif", since: "2026-11-14" },
+    // APK uygulaması: Android'de kuruluysa doğrudan açar, kurulu değilse son APK'yı indirir. Bilgisayarda APK iner.
+    { id: "indir", name: "İndir", cat: "Kişisel", hue: 0, icon: "indir", apk: true, open: ANDROID ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.karadeniz.indir;S.browser_fallback_url=" + encodeURIComponent(APK_INDIR) + ";end" : APK_INDIR, alt: APK_INDIR, altName: "APK'yı indir", repo: "youtube-indir", tip: "YouTube, Instagram videolarını linkten indirir (Android APK)", status: "aktif", since: "2026-11-25" },
     { id: "sonrabak", name: "Sonra Bak", cat: "Kişisel", hue: 200, icon: "yerimi", open: U + "sonrabak/", repo: "sonrabak", tip: "Gördüğün link ve içerikleri kaydet, kategoriden bul", status: "aktif", since: "2026-11-15" }
   ];
   var STATUS = { aktif: "Aktif", bakimda: "Bakımda", erisilemiyor: "Erişilemiyor", pasif: "Pasif" };
@@ -540,7 +545,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
       a.href = showCode ? G + p.repo : p.open;
       // Aynı sitedeki uygulamalar aynı pencerede açılır: kurulu Ekosistem içinde adres çubuğu olmadan tam ekran.
       // Başka adresteki siteler (MEBBİS) ve kaynak kodu yeni sekmede açılır.
-      if (showCode || p.open.indexOf(U) !== 0) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      if (showCode || (p.open.indexOf(U) !== 0 && !p.apk)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
     } else {
       a.setAttribute("aria-disabled", "true"); a.tabIndex = 0;
     }
@@ -615,7 +620,8 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
   }
   function openActions(p) {
     actT.textContent = p.name; actBox.textContent = "";
-    actBtn("GitHub adresiyle aç", host(p.open), function () { go(p, p.open); });
+    if (p.apk) actBtn("Uygulamayı aç", "Telefonda kuruluysa", function () { touch(p.id); location.href = p.open; });
+    else actBtn("GitHub adresiyle aç", host(p.open), function () { go(p, p.open); });
     actBtn(p.altName || "Diğer adresle aç", host(p.alt), function () { go(p, p.alt); });
     actBtn("Adresi paylaş", host(p.alt), function () { shareUrl(p, p.alt); });
     var fav = favs.indexOf(p.id) !== -1;

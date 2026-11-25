@@ -283,6 +283,20 @@
       "surumYeri": "index.html → VERSION",
       "durum": "aktif",
       "hubda": true
+    },
+    {
+      "ad": "İndir",
+      "repo": "youtube-indir",
+      "gorunurluk": "açık",
+      "kategori": "Kişisel",
+      "adres": "https://github.com/karadenizmehmet-debug/youtube-indir/releases/latest",
+      "teknoloji": "Android APK (Kotlin, Gradle); GitHub Actions build.yml her push'ta release yayınlar (indir.apk)",
+      "paket": "com.karadeniz.indir",
+      "firebase": null,
+      "veri": "Cihazda",
+      "surumYeri": "app/build.gradle.kts → versionName",
+      "durum": "aktif",
+      "hubda": true
     }
   ]
 }

@@ -368,7 +368,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
 
 <script>
 (function () {
-  var VERSION = "2.30"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
+  var VERSION = "2.30.1"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
   document.getElementById("ver").textContent = "v" + VERSION;
   document.getElementById("fver").textContent = "Sürüm " + VERSION;
@@ -431,7 +431,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
     { id: "ks", name: "Şifre Kasası", cat: "Kişisel", hue: 275, icon: "kilit", open: U + "Ks/", repo: "Ks", tip: "Şifreli yerel şifre yöneticisi", status: "aktif", since: "2026-11-13" },
     { id: "rafta", name: "Rafta", cat: "Kişisel", hue: 22, icon: "rafta", open: "https://rafta-813ee.web.app/", repo: "rafta", tip: "Dropshipping satış ve kâr takibi (giriş ister)", status: "aktif", since: "2026-11-14" },
     // APK uygulaması: Android'de kuruluysa doğrudan açar, kurulu değilse son APK'yı indirir. Bilgisayarda APK iner.
-    { id: "indir", name: "İndir", cat: "Kişisel", hue: 0, icon: "indir", apk: true, open: ANDROID ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.karadeniz.indir;S.browser_fallback_url=" + encodeURIComponent(APK_INDIR) + ";end" : APK_INDIR, alt: APK_INDIR, altName: "APK'yı indir", repo: "youtube-indir", tip: "YouTube, Instagram videolarını linkten indirir (Android APK)", status: "aktif", since: "2026-11-25" },
+    { id: "indir", name: "İndir", cat: "Kişisel", hue: 0, icon: "indir", apk: true, open: ANDROID ? "intent://ac#Intent;scheme=kindir;package=com.karadeniz.indir;S.browser_fallback_url=" + encodeURIComponent(APK_INDIR) + ";end" : APK_INDIR, alt: APK_INDIR, altName: "APK'yı indir", repo: "youtube-indir", tip: "YouTube, Instagram videolarını linkten indirir (Android APK)", status: "aktif", since: "2026-11-25" },
     { id: "sonrabak", name: "Sonra Bak", cat: "Kişisel", hue: 200, icon: "yerimi", open: U + "sonrabak/", repo: "sonrabak", tip: "Gördüğün link ve içerikleri kaydet, kategoriden bul", status: "aktif", since: "2026-11-15" }
   ];
   var STATUS = { aktif: "Aktif", bakimda: "Bakımda", erisilemiyor: "Erişilemiyor", pasif: "Pasif" };

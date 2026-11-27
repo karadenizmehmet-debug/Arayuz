@@ -310,6 +310,20 @@
       "surumYeri": "index.html → APP_VERSION",
       "durum": "aktif",
       "hubda": true
+    },
+    {
+      "ad": "AndroidSend",
+      "repo": "androidsend",
+      "gorunurluk": "gizli",
+      "kategori": "Kişisel",
+      "adres": "https://github.com/karadenizmehmet-debug/androidsend/releases/latest",
+      "teknoloji": "Android APK (Kotlin, Gradle); GitHub Actions build.yml her push'ta release yayınlar (AndroidSend.apk); telefondan aynı Wi-Fi'deki Android TV'ye HTTP ile dosya gönderir, APK kurdurur",
+      "paket": "com.karadeniz.androidsend",
+      "firebase": null,
+      "veri": "Cihazda (TV'de uygulama klasörü)",
+      "surumYeri": "app/build.gradle.kts → versionName",
+      "durum": "aktif",
+      "hubda": true
     }
   ]
 }

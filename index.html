@@ -368,7 +368,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
 
 <script>
 (function () {
-  var VERSION = "2.30.1"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
+  var VERSION = "2.31"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
   document.getElementById("ver").textContent = "v" + VERSION;
   document.getElementById("fver").textContent = "Sürüm " + VERSION;
@@ -395,6 +395,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
     defter: '<rect x="6" y="3" width="13" height="18" rx="2"/><path d="M4 7h3M4 12h3M4 17h3"/><path d="M11 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.4"/><path d="M13 16h.01"/>',
     rafta: '<path d="M3 8 12 3l9 5v1H3z"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',
     indir: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+    aktar: '<path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/>',
     yerimi: '<path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/>',
     kilit: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>',
     not: '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h5"/>',
@@ -432,7 +433,8 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
     { id: "rafta", name: "Rafta", cat: "Kişisel", hue: 22, icon: "rafta", open: "https://rafta-813ee.web.app/", repo: "rafta", tip: "Dropshipping satış ve kâr takibi (giriş ister)", status: "aktif", since: "2026-11-14" },
     // APK uygulaması: Android'de kuruluysa doğrudan açar, kurulu değilse son APK'yı indirir. Bilgisayarda APK iner.
     { id: "indir", name: "İndir", cat: "Kişisel", hue: 0, icon: "indir", apk: true, open: ANDROID ? "intent://ac#Intent;scheme=kindir;package=com.karadeniz.indir;S.browser_fallback_url=" + encodeURIComponent(APK_INDIR) + ";end" : APK_INDIR, alt: APK_INDIR, altName: "APK'yı indir", repo: "youtube-indir", tip: "YouTube, Instagram videolarını linkten indirir (Android APK)", status: "aktif", since: "2026-11-25" },
-    { id: "sonrabak", name: "Sonra Bak", cat: "Kişisel", hue: 200, icon: "yerimi", open: U + "sonrabak/", repo: "sonrabak", tip: "Gördüğün link ve içerikleri kaydet, kategoriden bul", status: "aktif", since: "2026-11-15" }
+    { id: "sonrabak", name: "Sonra Bak", cat: "Kişisel", hue: 200, icon: "yerimi", open: U + "sonrabak/", repo: "sonrabak", tip: "Gördüğün link ve içerikleri kaydet, kategoriden bul", status: "aktif", since: "2026-11-15" },
+    { id: "aktar", name: "Aktar", cat: "Kişisel", hue: 140, icon: "aktar", open: U + "Send-pc-phone/", repo: "Send-pc-phone", tip: "Telefon ile PC arasında dosya ve metin gönderir", status: "aktif", since: "2026-11-27" }
   ];
   var STATUS = { aktif: "Aktif", bakimda: "Bakımda", erisilemiyor: "Erişilemiyor", pasif: "Pasif" };
   var STATUS_INFO = {

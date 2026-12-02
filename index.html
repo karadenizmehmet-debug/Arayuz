@@ -368,7 +368,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
 
 <script>
 (function () {
-  var VERSION = "2.32"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
+  var VERSION = "2.32.1"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
   document.getElementById("ver").textContent = "v" + VERSION;
   document.getElementById("fver").textContent = "Sürüm " + VERSION;
@@ -414,8 +414,8 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
   var APK_INDIR = "https://github.com/karadenizmehmet-debug/youtube-indir/releases/latest/download/indir.apk";
   var APK_ANDROIDSEND = "https://github.com/karadenizmehmet-debug/androidsend/releases/latest/download/AndroidSend.apk";
   var items = [
-    { id: "pano", name: "Dijital Pano", cat: "Okul", hue: 235, icon: "pano", open: U + "digitalpano/", alt: "https://digitalpano-84947.web.app/", altName: "Okul ağı adresi (Firebase)", repo: "digitalpano", tip: "Okul panosu", status: "aktif" },
-    { id: "panel", name: "Pano Paneli", cat: "Okul", hue: 262, icon: "panel", open: U + "digitalpano/#/panel", alt: "https://digitalpano-84947.web.app/#/panel", altName: "Okul ağı adresi (Firebase)", repo: "digitalpano", tip: "Pano yönetim paneli (giriş ister)", status: "aktif" },
+    { id: "pano", name: "Dijital Pano", cat: "Okul", hue: 235, icon: "pano", open: "https://digitalpano-84947.web.app/", repo: "digitalpano", tip: "Okul panosu", status: "aktif" },
+    { id: "panel", name: "Pano Paneli", cat: "Okul", hue: 262, icon: "panel", open: "https://digitalpano-84947.web.app/#/panel", repo: "digitalpano", tip: "Pano yönetim paneli (giriş ister)", status: "aktif" },
     { id: "zil", name: "oZil Kumanda", cat: "Okul", hue: 60, icon: "zil", open: U + "Ozil/kumanda.html", repo: "Ozil", tip: "Okul zili uzaktan kumanda", status: "aktif" },
     { id: "marsi", name: "İstiklal Marşı", cat: "Okul", hue: 25, icon: "bayrak", open: U + "Zilfar/", repo: "Zilfar", tip: "Marşı uzaktan çalan panel", status: "aktif" },
     { id: "yegitek", name: "Yegitek Takip", cat: "Okul", hue: 195, icon: "takip", open: U + "Yegitek/", repo: "Yegitek", tip: "Okul sorumlusu takip uygulaması", status: "aktif" },

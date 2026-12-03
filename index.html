@@ -368,7 +368,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
 
 <script>
 (function () {
-  var VERSION = "2.32.1"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
+  var VERSION = "2.32.2"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
   document.getElementById("ver").textContent = "v" + VERSION;
   document.getElementById("fver").textContent = "Sürüm " + VERSION;
@@ -412,6 +412,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
   // status: aktif | bakimda | erisilemiyor | pasif. since: eklenme tarihi (14 gün "Yeni" etiketi çıkar, açılınca kalkar).
   var ANDROID = /Android/i.test(navigator.userAgent);
   var APK_INDIR = "https://github.com/karadenizmehmet-debug/youtube-indir/releases/latest/download/indir.apk";
+  var APK_AKTAR = "https://github.com/karadenizmehmet-debug/Send-pc-phone/releases/download/apk/Aktar.apk";
   var APK_ANDROIDSEND = "https://github.com/karadenizmehmet-debug/androidsend/releases/latest/download/AndroidSend.apk";
   var items = [
     { id: "pano", name: "Dijital Pano", cat: "Okul", hue: 235, icon: "pano", open: "https://digitalpano-84947.web.app/", repo: "digitalpano", tip: "Okul panosu", status: "aktif" },
@@ -436,7 +437,7 @@ dialog.sheet::backdrop { background: rgba(8,16,22,.45); }
     // APK uygulaması: Android'de kuruluysa doğrudan açar, kurulu değilse son APK'yı indirir. Bilgisayarda APK iner.
     { id: "indir", name: "İndir", cat: "Kişisel", hue: 0, icon: "indir", apk: true, open: ANDROID ? "intent://ac#Intent;scheme=kindir;package=com.karadeniz.indir;S.browser_fallback_url=" + encodeURIComponent(APK_INDIR) + ";end" : APK_INDIR, alt: APK_INDIR, altName: "APK'yı indir", repo: "youtube-indir", tip: "YouTube, Instagram videolarını linkten indirir (Android APK)", status: "aktif", since: "2026-11-25" },
     { id: "sonrabak", name: "Sonra Bak", cat: "Kişisel", hue: 200, icon: "yerimi", open: U + "sonrabak/", repo: "sonrabak", tip: "Gördüğün link ve içerikleri kaydet, kategoriden bul", status: "aktif", since: "2026-11-15" },
-    { id: "aktar", name: "Aktar", cat: "Kişisel", hue: 140, icon: "aktar", open: U + "Send-pc-phone/", repo: "Send-pc-phone", tip: "Telefon ile PC arasında dosya ve metin gönderir", status: "aktif", since: "2026-11-27" },
+    { id: "aktar", name: "Aktar", cat: "Kişisel", hue: 140, icon: "aktar", apk: ANDROID, open: ANDROID ? "intent://ac#Intent;scheme=aktar;package=tr.mehmetkaradeniz.aktar;S.browser_fallback_url=" + encodeURIComponent(APK_AKTAR) + ";end" : U + "Send-pc-phone/", alt: APK_AKTAR, altName: "APK'yı indir", repo: "Send-pc-phone", tip: "Telefon ile PC arasında dosya ve metin gönderir", status: "aktif", since: "2026-11-27" },
     { id: "androidsend", name: "AndroidSend", cat: "Kişisel", hue: 85, icon: "tv", apk: true, open: ANDROID ? "intent://ac#Intent;scheme=androidsend;package=com.karadeniz.androidsend;S.browser_fallback_url=" + encodeURIComponent(APK_ANDROIDSEND) + ";end" : APK_ANDROIDSEND, alt: APK_ANDROIDSEND, altName: "APK'yı indir", repo: "androidsend", tip: "Telefondan Android TV'ye dosya gönderir, APK kurar (Android APK, giriş ister)", status: "aktif", since: "2026-11-27" }
   ];
   var STATUS = { aktif: "Aktif", bakimda: "Bakımda", erisilemiyor: "Erişilemiyor", pasif: "Pasif" };

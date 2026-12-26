@@ -20,7 +20,7 @@
 (function () { var h = document.documentElement; h.setAttribute("data-wall", "deniz"); try { var w = localStorage.getItem("genel-arayuz-duvar"); if (["gunbatimi", "yayla", "grafit"].indexOf(w) !== -1) h.setAttribute("data-wall", w); var t = localStorage.getItem("genel-arayuz-tema"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
 </script>
 <style>
-/* Düzen (iPhone tarzı): kompakt başlık, saat + hava widget'ları, yapılacaklar şeridi, arama, son kullanılanlar, uygulama ızgarası; kategoriler altta yüzen sekme çubuğunda. */
+/* Düzen (iPhone tarzı): kompakt başlık, saat + hava widget'ları, yapılacaklar şeridi, arama, son kullanılanlar, uygulama ızgarası; kategoriler alta oturan sekme çubuğunda. */
 :root {
   color-scheme: light;
   --fg: #0d1a26;
@@ -31,7 +31,7 @@
   --hair: rgba(60,60,67,.16);
   --fill: rgba(118,118,128,.15);
   --sheet: #f2f2f7; --group: #ffffff; --seg-on: #ffffff;
-  --accent: #0063d1;
+  --accent: #0063d1; --on-accent: #ffffff;
   --danger: #cf2219;
   --switch: #34c759;
   --ic-shadow: rgba(19,32,42,.16);
@@ -46,7 +46,7 @@
     --bar: rgba(30,38,54,.9);
     --hair: rgba(255,255,255,.13); --fill: rgba(118,118,128,.32);
     --sheet: #1c1c1e; --group: #2c2c2e; --seg-on: #636366;
-    --accent: #58adff; --danger: #ff6961; --switch: #30d158;
+    --accent: #58adff; --on-accent: #06131e; --danger: #ff6961; --switch: #30d158;
     --ic-shadow: rgba(0,0,0,.34);
   }
 }
@@ -57,7 +57,7 @@
   --bar: rgba(30,38,54,.9);
   --hair: rgba(255,255,255,.13); --fill: rgba(118,118,128,.32);
   --sheet: #1c1c1e; --group: #2c2c2e; --seg-on: #636366;
-  --accent: #58adff; --danger: #ff6961; --switch: #30d158;
+  --accent: #58adff; --on-accent: #06131e; --danger: #ff6961; --switch: #30d158;
   --ic-shadow: rgba(0,0,0,.34);
 }
 /* Duvar kâğıtları: html ve ayarlardaki önizleme kutuları aynı değerleri kullanır. */
@@ -174,23 +174,30 @@ h1 {
 .search input::placeholder { color: var(--muted); opacity: 1; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Kategoriler: altta yüzen cam sekme çubuğu. */
+/* Kategoriler: ekranın altına oturan tam genişlik sekme çubuğu; seçili simge dolu renkli hapta. */
 .tools {
-  position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  width: min(100vw - 24px, 440px); display: flex; padding: 5px; border-radius: 999px;
-  background: var(--bar); border: 1px solid var(--pill-line); box-shadow: 0 8px 28px rgba(10,20,40,.2);
+  --pad: max(6px, calc(50% - 270px));
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; display: flex;
+  padding: 7px var(--pad) calc(5px + env(safe-area-inset-bottom, 0px));
+  background: var(--bar); border-top: 1px solid var(--hair);
   -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
 }
 .tools .chip {
-  position: relative; flex: 1 1 0; min-width: 0; min-height: 50px; padding: 5px 2px; border: 0; border-radius: 999px; cursor: pointer;
-  display: grid; grid-template-columns: 1fr 1fr; align-content: center; align-items: center; column-gap: 3px; row-gap: 2px;
-  color: var(--fg); background: none;
+  position: relative; flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0; border: 0; border-radius: 14px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); background: none;
 }
-.tools .chip svg { width: 21px; height: 21px; justify-self: end; }
-.tools .chip .n { justify-self: start; font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tools .chip .t { grid-row: 2; grid-column: 1 / -1; font-size: 10.5px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
-.tools .chip[aria-pressed="true"], .tools .chip[aria-pressed="true"] .n { color: var(--accent); }
-.tab-on { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 5); border-radius: 999px; background: var(--fill); transform: translateX(calc(var(--i, 0) * 100%)); }
+.tools .chip svg { width: 24px; height: 24px; margin: 4px 0; flex: none; transition: color .2s; }
+.tools .chip .t { font-size: 11.5px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+.tools .chip .n {
+  position: absolute; top: -2px; left: calc(50% + 11px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  font-size: 10.5px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums;
+  color: var(--fg); background: var(--group); box-shadow: 0 0 0 1px var(--hair);
+}
+.tools .chip[aria-pressed="true"] { color: var(--accent); }
+.tools .chip[aria-pressed="true"] svg { color: var(--on-accent); }
+.tools .chip[aria-pressed="true"] .t { font-weight: 700; }
+.tab-on { position: absolute; top: 7px; left: var(--pad); width: calc((100% - 2 * var(--pad)) / 5); height: 32px; transform: translateX(calc(var(--i, 0) * 100%)); }
+.tab-on::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 29px); width: 58px; border-radius: 999px; background: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .tab-on { transition: transform .38s cubic-bezier(.3,1.25,.5,1); }
   .apps.swap { animation: swap .28s ease-out; }
@@ -489,7 +496,7 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.42); }
 
 <script>
 (function () {
-  var VERSION = "2.34"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
+  var VERSION = "2.34.1"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
   document.getElementById("ver").textContent = "v" + VERSION;
   document.getElementById("fver").textContent = "Sürüm " + VERSION;

@@ -350,7 +350,7 @@
       "gorunurluk": "açık",
       "kategori": "Kişisel",
       "adres": "https://karadenizmehmet-debug.github.io/param-nerede/",
-      "teknoloji": "HTML/CSS/JS (derleme yok), pdf.js, PWA (Paylaş menüsü desteği)",
+      "teknoloji": "HTML/CSS/JS + pdf.js; Android APK (WebView, INTERNET izni yok), GitHub Actions derler",
       "firebase": null,
       "veri": "Cihazda",
       "surumYeri": "app.js → APP_VERSION + sw.js → CACHE",

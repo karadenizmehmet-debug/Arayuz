@@ -5,7 +5,7 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method === "POST" && new URL(e.request.url).pathname.endsWith("/paylas")) e.respondWith(paylasim(e.request));
 });
 
-// Paylaş menüsü: PDF/resim Param Nerede'ye, metin ve link Sonra Bak'a gider.
+// Paylaş menüsü: metin ve link Sonra Bak'a gider. Dosya kolu, manifesti henüz güncellenmemiş (v2.37) kurulumlar içindir.
 // Dosya cihazda kalır; Param Nerede açılışta aynı önbellekten alıp siler (param-nerede/app.js → gelenAl).
 async function paylasim(istek) {
   const form = await istek.formData();

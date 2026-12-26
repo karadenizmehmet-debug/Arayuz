@@ -37,8 +37,7 @@
     "params": {
       "title": "title",
       "text": "text",
-      "url": "url",
-      "files": [{ "name": "dosya", "accept": ["application/pdf", ".pdf", "image/*"] }]
+      "url": "url"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "aciklama": "Karadeniz Ekosistemi proje envanteri. Uygulama bu dosyayı okumaz; yalnızca kayıt amaçlıdır. Yeni proje eklenince ya da bir projenin adresi, teknolojisi, Firebase projesi değişince güncelle.",
   "hazirlayan": "Mehmet Karadeniz, 2026-2027",
-  "guncelleme": "2026-12-25",
+  "guncelleme": "2026-12-27",
   "hesap": "karadenizmehmet-debug",
   "projeler": [
     {
@@ -341,6 +341,19 @@
       "firebase": null,
       "veri": "Cihazda (JSON yedek)",
       "surumYeri": "index.html → VERSION",
+      "durum": "aktif",
+      "hubda": true
+    },
+    {
+      "ad": "Param Nereye Gidiyor?",
+      "repo": "param-nerede",
+      "gorunurluk": "açık",
+      "kategori": "Kişisel",
+      "adres": "https://karadenizmehmet-debug.github.io/param-nerede/",
+      "teknoloji": "HTML/CSS/JS (derleme yok), pdf.js, PWA (Paylaş menüsü desteği)",
+      "firebase": null,
+      "veri": "Cihazda",
+      "surumYeri": "app.js → APP_VERSION + sw.js → CACHE",
       "durum": "aktif",
       "hubda": true
     },

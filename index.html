@@ -20,7 +20,7 @@
 (function () { var h = document.documentElement; h.setAttribute("data-wall", "deniz"); try { var w = localStorage.getItem("genel-arayuz-duvar"); if (["gunbatimi", "yayla", "grafit"].indexOf(w) !== -1) h.setAttribute("data-wall", w); var t = localStorage.getItem("genel-arayuz-tema"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
 </script>
 <style>
-/* Düzen (iPhone tarzı): kompakt başlık, saat + hava widget'ları, yapılacaklar şeridi, arama, son kullanılanlar, uygulama ızgarası; kategoriler altta yüzen renkli dock'ta. */
+/* Düzen (iPhone tarzı): kompakt başlık, saat + hava widget'ları, yapılacaklar şeridi, son kullanılanlar, uygulama ızgarası; kategoriler altta yüzen renkli dock'ta. */
 :root {
   color-scheme: light;
   --fg: #0d1a26;
@@ -117,10 +117,11 @@ h1 {
   width: 32px; height: 40px; display: grid; place-items: center; padding: 0; cursor: pointer;
   color: var(--fg); background: none; border: 0; border-radius: 999px;
 }
-@media (max-width: 389px) { /* dar telefonda ad ile sürüm aynı satırda kalsın */
-  .top { gap: 6px; } .logo { width: 30px; height: 30px; } .hbtns { padding: 0; }
-  h1 { font-size: 13.5px; column-gap: 4px; } .ver { padding: 1px 4px; }
+@media (max-width: 440px) { /* telefonda ad ile sürüm aynı satırda kalsın */
+  .top { gap: 6px; } .logo { width: 30px; height: 30px; } .hbtns { padding: 0; } .ibtn { width: 31px; }
+  h1 { font-size: clamp(12.5px, 3.55vw, 15px); column-gap: 4px; } .ver { padding: 1px 4px; }
 }
+@media (max-width: 380px) { .top { gap: 5px; } .logo { width: 28px; height: 28px; } .ibtn { width: 29px; } h1 { font-size: 12.5px; column-gap: 3px; } }
 .ibtn:active { opacity: .45; }
 .ibtn svg { width: 19px; height: 19px; }
 
@@ -165,12 +166,18 @@ h1 {
 @keyframes ticker-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .ticker-view { overflow-x: auto; } }
 
-.search { position: relative; display: flex; align-items: center; border-radius: 999px; }
-.search svg { position: absolute; left: 15px; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+/* Arama: başlıktaki büyüteçle açılır, başlığın yerine geçer; açıkken sonuçlar hemen altta görünsün diye karşılama gizlenir. */
+.search { position: relative; display: none; flex: 1; min-width: 0; align-items: center; border-radius: 999px; }
+.searching .search { display: flex; }
+.searching .logo, .searching .ttl, .searching .hbtns, .searching .hello { display: none; }
+.search > svg { position: absolute; left: 15px; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
 .search input {
   width: 100%; min-width: 0; height: 44px; font-size: 16px; color: var(--fg); background: transparent;
-  border: 0; border-radius: 999px; padding: 0 16px 0 42px;
+  border: 0; border-radius: 999px; padding: 0 48px 0 42px;
 }
+.search input::-webkit-search-cancel-button { display: none; }
+.s-x { position: absolute; right: 2px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; color: var(--fg); background: none; cursor: pointer; }
+.s-x svg { width: 19px; height: 19px; }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -373,7 +380,13 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.42); }
       <h1>Karadeniz Ekosistemi <span class="ver" id="ver"></span></h1>
       <p class="sub">Tüm sistemlerim tek yerde.</p>
     </div>
+    <div class="search" id="searchBox" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Uygulama ara" aria-label="Uygulama ara" autocomplete="off">
+      <button class="s-x" type="button" id="searchX" aria-label="Aramayı kapat"></button>
+    </div>
     <div class="hbtns">
+      <button class="ibtn" type="button" id="searchBtn" aria-label="Uygulama ara" title="Uygulama ara" aria-controls="searchBox" aria-expanded="false"></button>
       <button class="ibtn paylasBtn" type="button"></button>
       <button class="ibtn" type="button" id="themeBtn"></button>
       <button class="ibtn" type="button" id="setBtn" aria-label="Ayarlar" aria-haspopup="dialog"></button>
@@ -389,11 +402,6 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.42); }
     <button class="weather" type="button" id="weather" aria-haspopup="dialog"><span class="w-meta">Hava durumu yükleniyor…</span></button>
     <a class="ticker" id="ticker" href="../Yegitek/" aria-label="Yegitek yapılacakları, açmak için dokun" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 1.2 1.2L7.5 5M4 12.5l1.2 1.2 2.3-2.2M4 19l1.2 1.2L7.5 18M11.5 6H20M11.5 12.5H20M11.5 19H20"/></svg><span class="ticker-view"><span class="ticker-track" id="tickerTrack"></span></span></a>
   </section>
-
-  <div class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Uygulama ara" aria-label="Uygulama ara" autocomplete="off">
-  </div>
 
   <div class="tools" role="group" aria-label="Filtre">
     <button class="chip" type="button" data-f="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span class="t">Tümü</span></button>
@@ -495,7 +503,7 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.42); }
 
 <script>
 (function () {
-  var VERSION = "2.34.2"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
+  var VERSION = "2.35"; // düzeltme +0.0.1 (2.17.1), yeni özellik +0.1 (2.18)
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
   document.getElementById("ver").textContent = "v" + VERSION;
   document.getElementById("fver").textContent = "Sürüm " + VERSION;
@@ -820,7 +828,19 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.42); }
     render();
   });
   q.addEventListener("input", render);
-  q.addEventListener("keydown", function (e) { // Enter: ilk sonucu aç
+  var searchBtn = document.getElementById("searchBtn"), searchX = document.getElementById("searchX");
+  searchBtn.innerHTML = svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>');
+  searchX.innerHTML = svg('<path d="M6 6l12 12M18 6 6 18"/>');
+  function setSearch(open) {
+    document.body.classList.toggle("searching", open);
+    searchBtn.setAttribute("aria-expanded", String(open));
+    if (open) { q.focus(); return; }
+    q.value = ""; render(); searchBtn.focus({ preventScroll: true });
+  }
+  searchBtn.addEventListener("click", function () { setSearch(true); });
+  searchX.addEventListener("click", function () { setSearch(false); });
+  q.addEventListener("keydown", function (e) { // Enter: ilk sonucu aç; Escape: aramayı kapat
+    if (e.key === "Escape") { e.preventDefault(); setSearch(false); return; }
     if (e.key !== "Enter" || e.isComposing || !q.value.trim()) return;
     var first = out.querySelector(".app"); if (first) { q.blur(); first.click(); }
   });

@@ -31,13 +31,14 @@
     }
   ],
   "share_target": {
-    "action": "/sonrabak/",
-    "method": "GET",
-    "enctype": "application/x-www-form-urlencoded",
+    "action": "./paylas",
+    "method": "POST",
+    "enctype": "multipart/form-data",
     "params": {
       "title": "title",
       "text": "text",
-      "url": "url"
+      "url": "url",
+      "files": [{ "name": "dosya", "accept": ["application/pdf", ".pdf", "image/*"] }]
     }
   }
 }
